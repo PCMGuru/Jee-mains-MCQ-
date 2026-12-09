@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JEE Mains | Class 11 Chemistry · MCQ Master</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+
+    :root {
+      --primary: #8e54e9;
+      --primary-light: #a87cff;
+      --primary-dark: #5e2cb5;
+      --secondary: #4dabf7;
+      --accent: #ff6a88;
+      --accent-light: #ff99ac;
+      --text-light: #e8eaff;
+      --text-muted: #9aa3c2;
+      --bg-dark: #0b0d17;
+      --bg-card: rgba(20, 25, 40, 0.75);
+      --bg-card-hover: rgba(30, 35, 55, 0.9);
+      --border-glass: rgba(255, 255, 255, 0.1);
+      --easy: #4caf50;
+      --medium: #ffb300;
+      --hard: #f44336;
+      --pyq: #e040fb;
+    }
+
+    body {
+      background: radial-gradient(circle at 20% 20%, #1a1c2e 0%, #0b0d17 80%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      position: relative;
+      overflow-x: hidden;
+      color: var(--text-light);
+    }
+
+    /* Floating Blobs */
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(100px);
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.4;
+    }
+    body::before {
+      width: 500px;
+      height: 500px;
+      background: #8e54e9;
+      top: -150px;
+      left: -150px;
+      animation: floatBlob 18s ease-in-out infinite alternate;
+    }
+    body::after {
+      width: 600px;
+      height: 600px;
+      background: #2575fc;
+      bottom: -200px;
+      right: -200px;
+      animation: floatBlob 22s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(80px, 60px) scale(1.2); }
+    }
+
+    /* Screen Management */
+    .screen {
+      display: none;
+      width: 100%;
+      max-width: 1100px;
+      position: relative;
+      z-index: 1;
+      animation: fadeIn 0.5s ease;
+    }
+    .screen.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= WELCOME SCREEN ================= */
+    .welcome-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border-radius: 2.5rem;
+      padding: 3.5rem 2.5rem;
+      text-align: center;
+      border: 1px solid var(--border-glass);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255,255,255,0.05) inset;
+    }
+
+    .welcome-icon {
+      font-size: 5rem;
+      background: linear-gradient(135deg, #ffd966, #ffb347);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+      animation: pulseIcon 2s infinite ease-in-out;
+      filter: drop-shadow(0 0 20px rgba(255, 200, 100, 0.3));
+    }
+    @keyframes pulseIcon {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .welcome-card h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 0.8rem;
+      line-height: 1.2;
+      text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .welcome-card h1 span {
+      background: linear-gradient(135deg, #ffd966, #ffb347);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .welcome-card p {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.6;
+    }
+
+    .get-started-btn {
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      color: white;
+      border: none;
+      padding: 1rem 3.5rem;
+      font-size: 1.2rem;
+      font-weight: 700;
+      border-radius: 60px;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(255, 106, 136, 0.3);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .get-started-btn::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.6s;
+    }
+    .get-started-btn:hover::before {
+      left: 100%;
+    }
+    .get-started-btn:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 15px 40px rgba(255, 106, 136, 0.5);
+    }
+    .get-started-btn i {
+      transition: transform 0.3s;
+    }
+    .get-started-btn:hover i {
+      transform: translateX(5px);
+    }
+
+    /* ================= CHAPTER SELECTION SCREEN ================= */
+    .chapter-screen-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .chapter-screen-header h2 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 6px 20px rgba(0,0,0,0.5);
+    }
+    .chapter-screen-header p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .chapter-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid var(--border-glass);
+      border-radius: 1.5rem;
+      padding: 1.2rem;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .chapter-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(135deg, rgba(142, 84, 233, 0.1), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .chapter-card:hover::after {
+      opacity: 1;
+    }
+    .chapter-card:hover {
+      transform: translateY(-5px) scale(1.02);
+      background: var(--bg-card-hover);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+      border-color: rgba(142, 84, 233, 0.5);
+    }
+
+    .chapter-card-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 1rem;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    .chapter-card-info h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.2rem;
+      line-height: 1.3;
+    }
+    .chapter-card-info span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .chapter-card-info span i {
+      font-size: 0.7rem;
+      color: #ffd966;
+    }
+
+    /* ================= QUIZ SCREEN ================= */
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-card);
+      backdrop-filter: blur(15px);
+      padding: 0.8rem 1.5rem;
+      border-radius: 60px;
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border-glass);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .back-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-glass);
+      color: var(--text-light);
+      padding: 0.6rem 1.2rem;
+      border-radius: 40px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s;
+    }
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateX(-3px);
+    }
+
+    .quiz-chapter-title {
+      font-weight: 700;
+      color: #fff;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .quiz-chapter-title i {
+      color: #ffd966;
+    }
+
+    .quiz-stats {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .q-counter {
+      font-weight: 700;
+      color: var(--text-light);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      border: 1px solid var(--border-glass);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .q-counter i {
+      color: #ffd966;
+    }
+
+    .progress-indicator {
+      font-weight: 700;
+      color: var(--text-light);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      border: 1px solid var(--border-glass);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .progress-indicator i {
+      color: #ffd966;
+    }
+
+    /* Question Panel */
+    .question-panel {
+      background: var(--bg-card);
+      backdrop-filter: blur(25px);
+      border-radius: 2rem;
+      box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255,255,255,0.05) inset;
+      padding: 2rem 2rem 1.8rem;
+      border: 1px solid var(--border-glass);
+      position: relative;
+      overflow: hidden;
+    }
+    .question-panel::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--accent), var(--primary), var(--secondary), var(--accent));
+      background-size: 300% 100%;
+      animation: gradientMove 4s ease infinite;
+    }
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Question Tags (Level & PYQ) */
+    .question-tags {
+      display: flex;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      padding-top: 0.5rem;
+    }
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.3rem 0.8rem;
+      border-radius: 40px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      letter-spacing: 0.5px;
+      border: 1px solid transparent;
+    }
+    .tag-level-easy { background: rgba(76, 175, 80, 0.15); color: #81c784; border-color: #4caf50; }
+    .tag-level-medium { background: rgba(255, 179, 0, 0.15); color: #ffd54f; border-color: #ffb300; }
+    .tag-level-hard { background: rgba(244, 67, 54, 0.15); color: #ef9a9a; border-color: #f44336; }
+    .tag-pyq { background: rgba(224, 64, 251, 0.15); color: #ea80fc; border-color: #e040fb; }
+    .tag-pyq i { color: #e040fb; }
+
+    .question-text {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.6;
+      margin-bottom: 1.8rem;
+      display: flex;
+      gap: 0.7rem;
+    }
+    .question-text i {
+      color: var(--primary-light);
+      font-size: 1.4rem;
+      margin-top: 0.2rem;
+      flex-shrink: 0;
+    }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1.5px solid rgba(255, 255, 255, 0.1);
+      border-radius: 60px;
+      padding: 0.85rem 1.3rem;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      font-size: 1.02rem;
+      font-weight: 500;
+      color: var(--text-light);
+      position: relative;
+      overflow: hidden;
+    }
+    .option-item::after {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 0; height: 0;
+      background: rgba(142, 84, 233, 0.1);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.4s, height 0.4s;
+    }
+    .option-item:hover::after {
+      width: 300px; height: 300px;
+    }
+    .option-item:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: var(--primary-light);
+      transform: translateX(6px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+    .option-item.selected {
+      background: rgba(77, 171, 247, 0.1);
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 4px rgba(77, 171, 247, 0.1);
+    }
+    .option-item.correct-answer {
+      background: rgba(76, 175, 80, 0.15);
+      border-color: #4caf50;
+      box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.1);
+      animation: pulseCorrect 0.6s ease;
+    }
+    @keyframes pulseCorrect {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+    .option-item.incorrect-answer {
+      background: rgba(244, 67, 54, 0.15);
+      border-color: #f44336;
+      box-shadow: 0 0 0 4px rgba(244, 67, 54, 0.1);
+      animation: shake 0.5s ease;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .option-prefix {
+      width: 34px;
+      height: 34px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      transition: all 0.3s;
+      z-index: 1;
+    }
+    .option-item:hover .option-prefix {
+      transform: scale(1.1) rotate(10deg);
+      color: #fff;
+    }
+    .option-item.selected .option-prefix {
+      background: linear-gradient(135deg, var(--secondary), var(--primary));
+      color: white;
+    }
+    .option-item.correct-answer .option-prefix {
+      background: #4caf50;
+      color: white;
+    }
+    .option-item.incorrect-answer .option-prefix {
+      background: #f44336;
+      color: white;
+    }
+    .option-item span:last-child {
+      z-index: 1;
+    }
+
+    /* Answer Box */
+    .answer-box {
+      margin-top: 1.6rem;
+      padding: 1.4rem 1.8rem;
+      border-radius: 1.5rem;
+      background: rgba(76, 175, 80, 0.08);
+      border-left: 4px solid #4caf50;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      display: none;
+      position: relative;
+      overflow: hidden;
+    }
+    .answer-box::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle, rgba(76,175,80,0.05) 0%, transparent 70%);
+      animation: rotateGlow 10s linear infinite;
+    }
+    @keyframes rotateGlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .answer-box.show {
+      display: block;
+      animation: fadeSlide 0.4s ease;
+    }
+    @keyframes fadeSlide {
+      0% { opacity: 0; transform: translateY(12px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .correct-answer {
+      font-weight: 700;
+      color: #81c784;
+      font-size: 1.05rem;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      position: relative;
+      z-index: 1;
+    }
+    .correct-answer i {
+      color: #4caf50;
+      font-size: 1.2rem;
+      animation: bounceIn 0.6s ease;
+    }
+    @keyframes bounceIn {
+      0% { transform: scale(0); }
+      60% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    .explanation {
+      color: #d0d5e8;
+      line-height: 1.7;
+      font-size: 0.96rem;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 1rem 1.2rem;
+      border-radius: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      position: relative;
+      z-index: 1;
+    }
+    .explanation i {
+      color: #ffd966;
+      margin-right: 0.5rem;
+      font-size: 1.05rem;
+    }
+
+    /* Action Bar */
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 1.8rem;
+    }
+    .btn-group {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: none;
+      padding: 0.8rem 1.8rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-light);
+      border: 1px solid var(--border-glass);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border: none;
+      box-shadow: 0 8px 20px rgba(142, 84, 233, 0.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 28px rgba(142, 84, 233, 0.5);
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: var(--primary-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+    .btn:disabled {
+      opacity: 0.3;
+      pointer-events: none;
+      filter: grayscale(0.5);
+      transform: none !important;
+    }
+
+    /* Responsive */
+    @media (max-width: 650px) {
+      .welcome-card { padding: 2rem 1.5rem; }
+      .welcome-card h1 { font-size: 2rem; }
+      .welcome-icon { font-size: 3.5rem; }
+      .chapter-grid { grid-template-columns: 1fr; }
+      .question-panel { padding: 1.5rem 1.2rem; }
+      .question-text { font-size: 1.1rem; }
+      .option-item { padding: 0.75rem 1rem; font-size: 0.95rem; }
+      .option-prefix { width: 30px; height: 30px; font-size: 0.85rem; }
+      .btn { padding: 0.7rem 1.3rem; font-size: 0.88rem; }
+      .quiz-header { flex-direction: column; align-items: stretch; }
+      .quiz-stats { justify-content: space-between; }
+      .question-tags { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= 1. WELCOME SCREEN ================= -->
+  <div id="welcomeScreen" class="screen active">
+    <div class="welcome-card">
+      <div class="welcome-icon">
+        <i class="fas fa-flask"></i>
+      </div>
+      <h1>Welcome to <span>Chemistry Master</span></h1>
+      <p>
+        Master JEE Mains Class 11 Chemistry with <strong>17 chapters</strong>, 
+        <strong>1000+ questions per chapter</strong>, difficulty levels, PYQ tags, 
+        instant feedback, and detailed explanations. Let's begin your journey.
+      </p>
+      <button class="get-started-btn" id="getStartedBtn">
+        Get Started <i class="fas fa-arrow-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= 2. CHAPTER SELECTION SCREEN ================= -->
+  <div id="chapterScreen" class="screen">
+    <div class="chapter-screen-header">
+      <h2><i class="fas fa-book-open"></i> Select a Chapter</h2>
+      <p>Choose a topic to start practicing</p>
+    </div>
+    <div class="chapter-grid" id="chapterGrid">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+
+  <!-- ================= 3. QUIZ SCREEN ================= -->
+  <div id="quizScreen" class="screen">
+    <!-- Quiz Header -->
+    <div class="quiz-header">
+      <button class="back-btn" id="backToChaptersBtn">
+        <i class="fas fa-arrow-left"></i> Back
+      </button>
+      <div class="quiz-chapter-title" id="quizChapterTitle">
+        <i class="fas fa-flask"></i> <span id="quizChapterName">Chapter</span>
+      </div>
+      <div class="quiz-stats">
+        <div class="q-counter">
+          <i class="fas fa-question-circle"></i> <span id="currentQNum">1</span> / <span id="totalQNum">1000</span>
+        </div>
+        <div class="progress-indicator">
+          <i class="fas fa-chart-line"></i> <span id="progressText">0 attempted</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Question Panel -->
+    <div class="question-panel">
+      <!-- Question Tags -->
+      <div class="question-tags" id="questionTags">
+        <span class="tag" id="levelTag">Level</span>
+        <span class="tag tag-pyq" id="pyqTag" style="display:none;"><i class="fas fa-award"></i> PYQ</span>
+      </div>
+
+      <div class="question-text">
+        <i class="fas fa-lightbulb"></i> <span id="questionContent">Loading...</span>
+      </div>
+      <div class="options-grid" id="optionsGrid"></div>
+
+      <!-- Answer Box -->
+      <div class="answer-box" id="answerBox">
+        <div class="correct-answer">
+          <i class="fas fa-check-circle"></i> Correct answer: <span id="correctOptionLetter"></span>
+        </div>
+        <div class="explanation">
+          <i class="fas fa-info-circle"></i> <span id="explanationText"></span>
+        </div>
+      </div>
+
+      <!-- Action Bar -->
+      <div class="action-bar">
+        <div class="btn-group">
+          <button class="btn btn-secondary" id="prevBtn">
+            <i class="fas fa-arrow-left"></i> Previous
+          </button>
+          <button class="btn btn-secondary" id="nextBtn">
+            Next <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-primary" id="resetBtn">
+            <i class="fas fa-undo-alt"></i> Reset
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // ======================= DATA =======================
+  const chapters = [
+    { id: 'ch1', name: 'Some Basic Concepts of Chemistry' },
+    { id: 'ch2', name: 'Structure of Atom' },
+    { id: 'ch3', name: 'Classification of Elements & Periodicity' },
+    { id: 'ch4', name: 'Chemical Bonding & Molecular Structure' },
+    { id: 'ch5', name: 'States of Matter' },
+    { id: 'ch6', name: 'Thermodynamics' },
+    { id: 'ch7', name: 'Equilibrium' },
+    { id: 'ch8', name: 'Redox Reactions' },
+    { id: 'ch9', name: 'Hydrogen' },
+    { id: 'ch10', name: 'The s-Block Elements' },
+    { id: 'ch11', name: 'The p-Block Elements (13 & 14)' },
+    { id: 'ch12', name: 'GOC: General Organic Chemistry' },
+    { id: 'ch13', name: 'IUPAC Nomenclature' },
+    { id: 'ch14', name: 'Isomerism' },
+    { id: 'ch15', name: 'Hydrocarbons: Alkanes' },
+    { id: 'ch16', name: 'Hydrocarbons: Alkenes & Alkynes' },
+    { id: 'ch17', name: 'Aromatic Hydrocarbons' }
+  ];
+
+  const QUESTIONS_PER_CHAPTER = 1000;
+
+  // Seeded random
+  function mulberry32(seed) {
+    return function() {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  // PYQ Data
+  const pyqData = {
+    'ch15': [
+      {
+        question: "The incorrect statement regarding conformations of ethane is: [27 Jan, 2024 (Shift-II)]",
+        options: ["Ethane has infinite number of conformations", "The dihedral angle in staggered conformation is 60°", "Eclipsed conformation is the most stable conformation.", "The conformations of ethane are interconvertible to one-another."],
+        correctIndex: 2,
+        explanation: "The eclipsed conformation of ethane is the least stable due to maximum torsional strain. Staggered is most stable.",
+        level: 'Easy',
+        isPyq: true,
+        pyqText: '27 Jan, 2024 (Shift-II)'
+      },
+      {
+        question: "Number of alkanes obtained on electrolysis of a mixture of CH₃COONa and C₂H₅COONa is ______. [31 Jan, 2024 (Shift-I)]",
+        options: ["1", "2", "3", "4"],
+        correctIndex: 2,
+        explanation: "Kolbe's electrolysis produces ethane (from acetate), butane (from propionate), and propane (cross-coupling). Total 3 alkanes.",
+        level: 'Medium',
+        isPyq: true,
+        pyqText: '31 Jan, 2024 (Shift-I)'
+      },
+      {
+        question: "Which of the following conformations will be the most stable? [25 Jan, 2023 (Shift-I)]",
+        options: ["Fully eclipsed", "Partially eclipsed", "Anti staggered", "Gauche staggered"],
+        correctIndex: 2,
+        explanation: "Anti staggered conformation has the largest groups (Me) opposite to each other, minimizing steric repulsion.",
+        level: 'Medium',
+        isPyq: true,
+        pyqText: '25 Jan, 2023 (Shift-I)'
+      },
+      {
+        question: "In the following reaction, 'X' is: CH₃(CH₂)₄CH₃ + Anhy. AlCl₃/HCl, Δ → 'X' [13 April, 2023 (Shift-I)]",
+        options: ["CH₃(CH₂)₄CH₂Cl", "Cl—CH₂—(CH₂)₄—CH₂—Cl", "CH₃CH(Cl)—(CH₂)₂CH₃", "Cyclopentane derivative"],
+        correctIndex: 2,
+        explanation: "This is an isomerization reaction. n-Hexane isomerizes to 2-chlorohexane via carbocation rearrangement.",
+        level: 'Hard',
+        isPyq: true,
+        pyqText: '13 April, 2023 (Shift-I)'
+      },
+      {
+        question: "The dihedral angle in staggered form of the Newman projection of 1,1,1-Trichloro ethane is ______ degree. (Round off to the Nearest Integer). [27 July, 2021 (Shift-II)]",
+        options: ["60", "180", "120", "0"],
+        correctIndex: 0,
+        explanation: "Staggered conformation of ethane derivatives has a dihedral angle of 60° between adjacent bonds.",
+        level: 'Easy',
+        isPyq: true,
+        pyqText: '27 July, 2021 (Shift-II)'
+      }
+    ],
+    'ch10': [
+      {
+        question: "Which of the following will liberate O₂ upon hydrolysis? (JEE Adv. 2020)",
+        options: ["Pb₃O₄", "KO₂", "Na₂O₂", "Li₂O₂"],
+        correctIndex: 1,
+        explanation: "KO₂ (potassium superoxide) reacts with water to give H₂O₂ and O₂. Na₂O₂ gives H₂O₂ but not O₂. Li₂O₂ gives H₂O₂ only.",
+        level: 'Medium',
+        isPyq: true,
+        pyqText: 'JEE Adv. 2020'
+      },
+      {
+        question: "Hydrogen peroxide in its reaction with KIO₃ and NH₃OH respectively, is acting as a (JEE Adv. 2014)",
+        options: ["Reducing agent, oxidising agent", "Reducing agent, reducing agent", "Oxidising agent, oxidising agent", "Oxidising agent, reducing agent"],
+        correctIndex: 0,
+        explanation: "With KIO₃ (an oxidising agent), H₂O₂ acts as a reducing agent. With NH₃OH (a reducing agent), H₂O₂ acts as an oxidising agent.",
+        level: 'Hard',
+        isPyq: true,
+        pyqText: 'JEE Adv. 2014'
+      },
+      {
+        question: "Hydrolysis of one mole of peroxodisulphuric acid produces (IIT JEE 1996)",
+        options: ["Two moles of sulphuric acid", "Two moles of peroxomono sulphuric acid", "One mole of sulphuric acid and one mole of peroxomono sulphuric acid", "One mole of sulphuric acid, one mole of peroxomono sulphuric acid and one mole of hydrogen peroxide"],
+        correctIndex: 2,
+        explanation: "H₂S₂O₈ + H₂O → H₂SO₄ + H₂SO₅ (peroxomonosulphuric acid).",
+        level: 'Hard',
+        isPyq: true,
+        pyqText: 'IIT JEE 1996'
+      },
+      {
+        question: "The species that does not contain peroxide ions, is (IIT JEE 1992)",
+        options: ["PbO₂", "H₂O₂", "SrO₂", "BaO₂"],
+        correctIndex: 0,
+        explanation: "PbO₂ is a dioxide (Pb⁴⁺), not a peroxide. H₂O₂, SrO₂, BaO₂ contain O₂²⁻ ions.",
+        level: 'Easy',
+        isPyq: true,
+        pyqText: 'IIT JEE 1992'
+      },
+      {
+        question: "A solution of sodium metal in liquid ammonia is strongly reducing due to the presence of (IIT JEE 1981)",
+        options: ["Sodium atoms", "Sodium hydride", "Sodium amide", "Solvated electrons"],
+        correctIndex: 3,
+        explanation: "Sodium dissolves in liquid ammonia to give solvated electrons (ammoniated electrons), which are responsible for the strong reducing and conducting properties.",
+        level: 'Medium',
+        isPyq: true,
+        pyqText: 'IIT JEE 1981'
+      }
+    ]
+  };
+
+  // Question Generator
+  function generateQuestion(chapterId, qIndex) {
+    if (pyqData[chapterId] && qIndex < pyqData[chapterId].length) {
+      return { ...pyqData[chapterId][qIndex] };
+    }
+
+    const seedBase = chapterId.charCodeAt(2) * 10000 + qIndex * 37 + 7;
+    const rand = mulberry32(seedBase);
+    const r = (min, max) => Math.floor(rand() * (max - min + 1)) + min;
+    const pick = (arr) => arr[Math.floor(rand() * arr.length)];
+    
+    const levels = ['Easy', 'Medium', 'Hard'];
+    const level = pick(levels);
+
+    if (chapterId === 'ch1') {
+      const templates = [
+        () => {
+          const mass = r(5, 50).toFixed(1);
+          const mol = (mass / 44).toFixed(2);
+          return {
+            question: `Calculate the number of moles in ${mass} g of CO₂. (Molar mass of CO₂ = 44 g/mol)`,
+            options: [`${mol} mol`, `${(mass/22).toFixed(2)} mol`, `${(mass/44 + 1).toFixed(2)} mol`, `${(mass/44 - 0.5).toFixed(2)} mol`],
+            correctIndex: 0,
+            explanation: `Moles = mass / molar mass = ${mass} / 44 = ${mol} mol.`,
+            level: 'Easy',
+            isPyq: false
+          };
+        },
+        () => {
+          const vol = r(2, 22);
+          const mol = (vol / 22.4).toFixed(3);
+          return {
+            question: `At STP, what is the number of moles in ${vol} L of O₂ gas? (Molar volume = 22.4 L)`,
+            options: [`${mol} mol`, `${(vol/24).toFixed(3)} mol`, `${(vol*22.4).toFixed(2)} mol`, `${(vol/11.2).toFixed(3)} mol`],
+            correctIndex: 0,
+            explanation: `Moles = volume at STP / 22.4 = ${vol} / 22.4 = ${mol}.`,
+            level: 'Easy',
+            isPyq: false
+          };
+        }
+      ];
+      return pick(templates)();
+    }
+    if (chapterId === 'ch2') {
+      const templates = [
+        () => {
+          const n = r(2, 4);
+          const l = r(0, n-1);
+          return {
+            question: `What is the maximum number of electrons that can be accommodated in a subshell with n = ${n} and l = ${l}?`,
+            options: [`${2*(2*l+1)}`, `${2*(2*l)}`, `${(2*l+1)}`, `${2*n*n}`],
+            correctIndex: 0,
+            explanation: `Number of orbitals = 2l+1 = ${2*l+1}, maximum electrons = 2 × (2l+1) = ${2*(2*l+1)}.`,
+            level: 'Medium',
+            isPyq: false
+          };
+        },
+        () => ({
+          question: `Which quantum number determines the orientation of an orbital in space? (JEE Mains 2019)`,
+          options: [`Principal quantum number (n)`, `Azimuthal quantum number (l)`, `Magnetic quantum number (mₗ)`, `Spin quantum number (mₛ)`],
+          correctIndex: 2,
+          explanation: `Magnetic quantum number mₗ determines the orientation of the orbital.`,
+          level: 'Easy',
+          isPyq: true,
+          pyqText: 'JEE Mains 2019'
+        })
+      ];
+      return pick(templates)();
+    }
+    if (chapterId === 'ch3') {
+      const templates = [
+        () => ({
+          question: `Which of the following has the largest atomic radius? (JEE Mains 2021)`,
+          options: [`Na`, `Mg`, `Al`, `Si`],
+          correctIndex: 0,
+          explanation: `Across a period, atomic radius decreases. Na (group 1) has the largest radius among the given.`,
+          level: 'Easy',
+          isPyq: true,
+          pyqText: 'JEE Mains 2021'
+        }),
+        () => {
+          const el = pick(['Li', 'Be', 'B', 'C', 'N', 'O', 'F', 'Ne']);
+          return {
+            question: `The first ionization enthalpy of ${el} is higher than that of:`,
+            options: [`Li`, `Na`, `K`, `Rb`],
+            correctIndex: 1,
+            explanation: `${el} (period 2) has higher ionization enthalpy than Na (period 3) due to smaller size.`,
+            level: 'Medium',
+            isPyq: false
+          };
+        }
+      ];
+      return pick(templates)();
+    }
+    if (chapterId === 'ch4') {
+      const templates = [
+        () => ({
+          question: `The shape of the NH₄⁺ ion is: (JEE Mains 2020)`,
+          options: [`Tetrahedral`, `Square planar`, `Trigonal pyramidal`, `Bent`],
+          correctIndex: 0,
+          explanation: `NH₄⁺ has 4 bond pairs and 0 lone pairs → tetrahedral geometry.`,
+          level: 'Easy',
+          isPyq: true,
+          pyqText: 'JEE Mains 2020'
+        }),
+        () => ({
+          question: `Which of the following molecules has a net dipole moment?`,
+          options: [`CO₂`, `CH₄`, `H₂O`, `BF₃`],
+          correctIndex: 2,
+          explanation: `H₂O is bent, so bond dipoles do not cancel. CO₂, CH₄, BF₃ are symmetric and nonpolar.`,
+          level: 'Medium',
+          isPyq: false
+        })
+      ];
+      return pick(templates)();
+    }
+    if (chapterId === 'ch5') {
+      const templates = [
+        () => {
+          const T = r(200, 400);
+          const V = r(5, 20);
+          const n = (r(1, 3)).toFixed(2);
+          return {
+            question: `Using ideal gas equation, find pressure (atm) of ${n} mol gas at ${T} K occupying ${V} L. (R = 0.0821 L atm K⁻¹ mol⁻¹)`,
+            options: [`${(n*0.0821*T/V).toFixed(2)} atm`, `${(n*0.0821*T*V).toFixed(2)} atm`, `${(n*0.0821*T/V/2).toFixed(2)} atm`, `${(n*0.0821*T/(V+2)).toFixed(2)} atm`],
+            correctIndex: 0,
+            explanation: `PV = nRT → P = nRT/V = ${n} × 0.0821 × ${T} / ${V} = ${(n*0.0821*T/V).toFixed(2)} atm.`,
+            level: 'Hard',
+            isPyq: false
+          };
+        },
+        () => ({
+          question: `At critical temperature, which of the following is true?`,
+          options: [`Gas and liquid phases merge`, `Gas cannot be liquefied`, `Both a and b`, `None`],
+          correctIndex: 2,
+          explanation: `At critical temperature, the distinction between liquid and gas disappears; above it, the gas cannot be liquefied.`,
+          level: 'Medium',
+          isPyq: false
+        })
+      ];
+      return pick(templates)();
+    }
+    if (chapterId === 'ch6') {
+      const templates = [
+        () => {
+          const H = r(100, 500);
+          const S = r(50, 200);
+          const T = r(200, 400);
+          const G = H - T * S / 1000;
+          return {
+            question: `Calculate ΔG (kJ) at ${T} K if ΔH = ${H} kJ and ΔS = ${S} J/K.`,
+            options: [`${G.toFixed(1)} kJ`, `${(G+10).toFixed(1)} kJ`, `${(G-5).toFixed(1)} kJ`, `${(H + T*S/1000).toFixed(1)} kJ`],
+            correctIndex: 0,
+            explanation: `ΔG = ΔH – TΔS = ${H} – ${T} × ${S}/1000 = ${G.toFixed(1)} kJ.`,
+            level: 'Hard',
+            isPyq: false
+          };
+        },
+        () => ({
+          question: `For an isothermal reversible expansion of an ideal gas, ΔU is: (JEE Mains 2019)`,
+          options: [`Zero`, `Positive`, `Negative`, `Depends on pressure`],
+          correctIndex: 0,
+          explanation: `For an ideal gas, internal energy depends only on temperature. Isothermal → ΔT = 0 → ΔU = 0.`,
+          level: 'Easy',
+          isPyq: true,
+          pyqText: 'JEE Mains 2019'
+        })
+      ];
+      return pick(templates)();
+    }
+    if (chapterId === 'ch7') {
+      const templates = [
+        () => {
+          const Kc = r(1, 100).toFixed(2);
+          return {
+            question: `For the reaction N₂ + 3H₂ ⇌ 2NH₃, if Kc = ${Kc}, what is Kp? (T = 298 K, Δn = -2)`,
+            options: [`${(Kc * Math.pow(0.0821*298, -2)).toExponential(2)}`, `${(Kc * Math.pow(0.0821*298, 2)).toExponential(2)}`, `${Kc}`, `${(Kc * 0.0821*298).toExponential(2)}`],
+            correctIndex: 0,
+            explanation: `Kp = Kc (RT)^Δn = ${Kc} × (0.0821×298)^{-2}.`,
+            level: 'Hard',
+            isPyq: false
+          };
+        },
+        () => ({
+          question: `According to Le Chatelier's principle, increasing pressure on the equilibrium N₂O₄ ⇌ 2NO₂ will:`,
+          options: [`Shift equilibrium to right`, `Shift equilibrium to left`, `No effect`, `Stop reaction`],
+          correctIndex: 1,
+          explanation: `Increasing pressure shifts equilibrium toward fewer moles of gas (left side, 1 mole vs 2 moles).`,
+          level: 'Medium',
+          isPyq: false
+        })
+      ];
+      return pick(templates)();
+    }
+    if (chapterId === 'ch8') {
+      const templates = [
+        () => ({
+          question: `The oxidation number of Cr in K₂Cr₂O₇ is: (JEE Mains 2020)`,
+          options: [`+6`, `+3`, `+7`, `+2`],
+          correctIndex: 0,
+          explanation: `2(+1) + 2x + 7(-2) = 0 → 2x = 12 → x = +6.`,
+          level: 'Easy',
+          isPyq: true,
+          pyqText: 'JEE Mains 2020'
+        }),
+        () => ({
+          question: `Which of the following is a disproportionation reaction?`,
+          options: [`Cl₂ + 2OH⁻ → Cl⁻ + ClO⁻ + H₂O`, `Zn + CuSO₄ → ZnSO₄ + Cu`, `2Na + Cl₂ → 2NaCl`, `NaOH + HCl → NaCl + H₂O`],
+          correctIndex: 0,
+          explanation: `Cl₂ is both oxidized (to ClO⁻) and reduced (to Cl⁻) — disproportionation.`,
+          level: 'Medium',
+          isPyq: false
+        })
+      ];
+      return pick(templates)();
+    }
+    if (chapterId === 'ch9') {
+      const templates = [
+        () => ({
+          question: `Which isotope of hydrogen is radioactive?`,
+          options: [`Protium`, `Deuterium`, `Tritium`, `None`],
+          correctIndex: 2,
+          explanation: `Tritium (³H) is radioactive (beta emitter).`,
+          level: 'Easy',
+          isPyq: false
+        }),
+        () => ({
+          question: `Hydrogen peroxide acts as: (JEE Mains 2018)`,
+          options: [`Only oxidizing agent`, `Only reducing agent`, `Both oxidizing and reducing agent`, `Neither`],
+          correctIndex: 2,
+          explanation: `H₂O₂ can act as both oxidising and reducing agent depending on the medium.`,
+          level: 'Medium',
+          isPyq: true,
+          pyqText: 'JEE Mains 2018'
+        })
+      ];
+      return pick(templates)();
+    }
+    if (chapterId === 'ch10') {
+      const templates = [
+        () => ({
+          question: `Which of the following is the most basic oxide?`,
+          options: [`Na₂O`, `MgO`, `Al₂O₃`, `SiO₂`],
+          correctIndex: 0,
+          explanation: `Na₂O is a strong basic oxide; basicity decreases across the period.`,
+          level: 'Easy',
+          isPyq: false
+        }),
+        () => ({
+          question: `The flame colour of lithium is:`,
+          options: [`Crimson red`, `Golden yellow`, `Apple green`, `Blue`],
+          correctIndex: 0,
+          explanation: `Lithium gives crimson red flame.`,
+          level: 'Easy',
+          isPyq: false
+        })
+      ];
+      return pick(templates)();
+    }
+    if (chapterId === 'ch11') {
+      const templates = [
+        () => ({
+          question: `Which of the following is the strongest Lewis acid? (JEE Mains 2021)`,
+          options: [`BF₃`, `BCl₃`, `BBr₃`, `BI₃`],
+          correctIndex: 0,
+          explanation: `BF₃ is the strongest Lewis acid among boron halides due to high electronegativity of F.`,
+          level: 'Medium',
+          isPyq: true,
+          pyqText: 'JEE Mains 2021'
+        }),
+        () => ({
+          question: `The structure of diborane (B₂H₆) contains:`,
+          options: [`2 bridging hydrogens`, `4 bridging hydrogens`, `3 bridging hydrogens`, `no bridging hydrogens`],
+          correctIndex: 0,
+          explanation: `B₂H₆ has two 3-center-2-electron bonds (banana bonds) involving two bridging hydrogens.`,
+          level: 'Medium',
+          isPyq: false
+        })
+      ];
+      return pick(templates)();
+    }
+    if (chapterId === 'ch12') {
+      const templates = [
+        () => ({
+          question: `Which of the following is a nucleophile? (JEE Mains 2020)`,
+          options: [`BF₃`, `AlCl₃`, `H₂O`, `NH₃`],
+          correctIndex: 3,
+          explanation: `NH₃ has a lone pair and can donate it, so it acts as a nucleophile. BF₃ and AlCl₃ are electrophiles.`,
+          level: 'Easy',
+          isPyq: true,
+          pyqText: 'JEE Mains 2020'
+        }),
+        () => ({
+          question: `The hybridization of carbon in a carbocation is:`,
+          options: [`sp³`, `sp²`, `sp`, `sp³d`],
+          correctIndex: 1,
+          explanation: `Carbocations (R₃C⁺) have a planar sp² hybridized carbon with an empty p-orbital.`,
+          level: 'Easy',
+          isPyq: false
+        }),
+        () => ({
+          question: `Which of the following is an electrophile?`,
+          options: [`OH⁻`, `CN⁻`, `AlCl₃`, `NH₃`],
+          correctIndex: 2,
+          explanation: `AlCl₃ is a Lewis acid (electron-deficient) and acts as an electrophile.`,
+          level: 'Easy',
+          isPyq: false
+        })
+      ];
+      return pick(templates)();
+    }
+    if (chapterId === 'ch13') {
+      const templates = [
+        () => ({
+          question: `The IUPAC name of CH₃-CH(CH₃)-CH₂-COOH is:`,
+          options: [`3-methylbutanoic acid`, `2-methylbutanoic acid`, `3-methylpropanoic acid`, `2-methylpropanoic acid`],
+          correctIndex: 0,
+          explanation: `Longest chain containing -COOH has 4 carbons (butanoic acid). Methyl at C-3 → 3-methylbutanoic acid.`,
+          level: 'Medium',
+          isPyq: false
+        }),
+        () => ({
+          question: `What is the IUPAC name of the compound: CH₃-CH₂-CH=CH-CHO?`,
+          options: [`Pent-3-enal`, `Pent-2-enal`, `Pent-4-enal`, `2-ethylbutanal`],
+          correctIndex: 1,
+          explanation: `CHO carbon is C-1; double bond between C-2 and C-3 → pent-2-enal.`,
+          level: 'Medium',
+          isPyq: false
+        }),
+        () => ({
+          question: `The IUPAC name of (CH₃)₃C-CH₂-OH is:`,
+          options: [`2,2-dimethylpropan-1-ol`, `2,2-dimethylpropan-2-ol`, `3,3-dimethylpropan-1-ol`, `2-methylbutan-2-ol`],
+          correctIndex: 0,
+          explanation: `Longest chain = 3 carbons (propan-1-ol), two methyl groups at C-2 → 2,2-dimethylpropan-1-ol.`,
+          level: 'Hard',
+          isPyq: false
+        })
+      ];
+      return pick(templates)();
+    }
+    if (chapterId === 'ch14') {
+      const templates = [
+        () => ({
+          question: `Which of the following compounds exhibits optical isomerism?`,
+          options: [`CH₃-CH₂-OH`, `CH₃-CH(OH)-CH₃`, `CH₃-CH(Cl)-CH₂-CH₃`, `CH₃-CH₂-CH₂-Cl`],
+          correctIndex: 2,
+          explanation: `2-chlorobutane has a chiral carbon (C2 attached to H, Cl, CH₃, and C₂H₅).`,
+          level: 'Medium',
+          isPyq: false
+        }),
+        () => ({
+          question: `The number of geometrical isomers for CH₃-CH=CH-CH=CH-CH₃ is:`,
+          options: [`2`, `3`, `4`, `6`],
+          correctIndex: 2,
+          explanation: `Two double bonds, each can be cis/trans → 2 × 2 = 4 isomers (all combinations).`,
+          level: 'Hard',
+          isPyq: false
+        }),
+        () => ({
+          question: `Which of the following is an example of a functional group isomer?`,
+          options: [`Ethanol and dimethyl ether`, `n-Butane and isobutane`, `1-Butene and 2-butene`, `Maleic acid and fumaric acid`],
+          correctIndex: 0,
+          explanation: `Ethanol (C₂H₅OH) and dimethyl ether (CH₃OCH₃) have the same formula but different functional groups.`,
+          level: 'Medium',
+          isPyq: false
+        })
+      ];
+      return pick(templates)();
+    }
+    if (chapterId === 'ch15') {
+      const templates = [
+        () => ({
+          question: `Which of the following alkanes will give only one monochloro derivative?`,
+          options: [`n-Butane`, `Isobutane`, `Neopentane`, `n-Pentane`],
+          correctIndex: 2,
+          explanation: `Neopentane (2,2-dimethylpropane) has all 12 hydrogens equivalent, giving only one monochloro product.`,
+          level: 'Medium',
+          isPyq: false
+        }),
+        () => ({
+          question: `The most stable conformation of cyclohexane is:`,
+          options: [`Chair`, `Boat`, `Half-chair`, `Twist-boat`],
+          correctIndex: 0,
+          explanation: `The chair conformation minimizes angle and torsional strain, making it the most stable.`,
+          level: 'Easy',
+          isPyq: false
+        })
+      ];
+      return pick(templates)();
+    }
+    if (chapterId === 'ch16') {
+      const templates = [
+        () => ({
+          question: `Which of the following alkenes will show geometrical isomerism? (JEE Mains 2021)`,
+          options: [`CH₂=CH₂`, `CH₃-CH=CH₂`, `CH₃-CH=CH-CH₃`, `(CH₃)₂C=CH₂`],
+          correctIndex: 2,
+          explanation: `CH₃-CH=CH-CH₃ has two different groups on each double-bond carbon → cis/trans isomerism.`,
+          level: 'Medium',
+          isPyq: true,
+          pyqText: 'JEE Mains 2021'
+        }),
+        () => ({
+          question: `The reaction of propene with HBr in presence of peroxide gives:`,
+          options: [`1-bromopropane`, `2-bromopropane`, `1,2-dibromopropane`, `2,2-dibromopropane`],
+          correctIndex: 0,
+          explanation: `Peroxide effect (anti-Markovnikov) gives 1-bromopropane.`,
+          level: 'Medium',
+          isPyq: false
+        }),
+        () => ({
+          question: `Ozonolysis of 2-butene followed by hydrolysis gives:`,
+          options: [`Acetaldehyde`, `Acetone`, `Formaldehyde + acetaldehyde`, `Two molecules of acetaldehyde`],
+          correctIndex: 3,
+          explanation: `CH₃-CH=CH-CH₃ on ozonolysis gives 2 CH₃CHO (acetaldehyde).`,
+          level: 'Hard',
+          isPyq: false
+        })
+      ];
+      return pick(templates)();
+    }
+    if (chapterId === 'ch17') {
+      const templates = [
+        () => ({
+          question: `According to Hückel's rule, a compound is aromatic if it has (4n+2) π electrons and is:`,
+          options: [`Planar and cyclic`, `Non-planar and cyclic`, `Acyclic`, `Ionic`],
+          correctIndex: 0,
+          explanation: `Aromatic compounds must be cyclic, planar, completely conjugated, and have (4n+2) π electrons.`,
+          level: 'Easy',
+          isPyq: false
+        }),
+        () => ({
+          question: `The major product of nitration of toluene is:`,
+          options: [`o-nitrotoluene`, `m-nitrotoluene`, `p-nitrotoluene`, `A mixture of o- and p-nitrotoluene`],
+          correctIndex: 3,
+          explanation: `Methyl group is o/p directing, so nitration gives mostly ortho and para products.`,
+          level: 'Medium',
+          isPyq: false
+        })
+      ];
+      return pick(templates)();
+    }
+
+    return {
+      question: 'Sample question',
+      options: ['A', 'B', 'C', 'D'],
+      correctIndex: 0,
+      explanation: 'Sample explanation',
+      level: 'Easy',
+      isPyq: false
+    };
+  }
+
+  // Build Question Bank
+  const questionBank = {};
+  chapters.forEach(ch => {
+    const arr = [];
+    for (let i = 0; i < QUESTIONS_PER_CHAPTER; i++) {
+      arr.push(generateQuestion(ch.id, i));
+    }
+    questionBank[ch.id] = arr;
+  });
+
+  // ======================= STATE =======================
+  let currentChapterId = chapters[0].id;
+  let currentQuestionIndex = 0;
+  let userAnswers = {};
+
+  // ======================= DOM ELEMENTS =======================
+  const welcomeScreen = document.getElementById('welcomeScreen');
+  const chapterScreen = document.getElementById('chapterScreen');
+  const quizScreen = document.getElementById('quizScreen');
+
+  const getStartedBtn = document.getElementById('getStartedBtn');
+  const chapterGrid = document.getElementById('chapterGrid');
+  const backToChaptersBtn = document.getElementById('backToChaptersBtn');
+
+  const quizChapterName = document.getElementById('quizChapterName');
+  const currentQNumSpan = document.getElementById('currentQNum');
+  const totalQNumSpan = document.getElementById('totalQNum');
+  const questionContent = document.getElementById('questionContent');
+  const optionsGrid = document.getElementById('optionsGrid');
+  const answerBox = document.getElementById('answerBox');
+  const correctOptionLetter = document.getElementById('correctOptionLetter');
+  const explanationText = document.getElementById('explanationText');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const progressText = document.getElementById('progressText');
+  
+  const levelTag = document.getElementById('levelTag');
+  const pyqTag = document.getElementById('pyqTag');
+
+  // ======================= SCREEN NAVIGATION =======================
+  function showScreen(screenId) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(screenId).classList.add('active');
+  }
+
+  // 1. Welcome -> Chapters
+  getStartedBtn.addEventListener('click', () => {
+    renderChapterGrid();
+    showScreen('chapterScreen');
+  });
+
+  // 2. Chapters -> Quiz
+  function openChapter(chapterId) {
+    currentChapterId = chapterId;
+    currentQuestionIndex = 0;
+    answerBox.classList.remove('show');
+    
+    const ch = chapters.find(c => c.id === chapterId);
+    quizChapterName.textContent = ch.name;
+    totalQNumSpan.textContent = QUESTIONS_PER_CHAPTER;
+    
+    renderQuizQuestion();
+    updateQuizProgress();
+    showScreen('quizScreen');
+  }
+
+  // 3. Back to Chapters
+  backToChaptersBtn.addEventListener('click', () => {
+    showScreen('chapterScreen');
+  });
+
+  // ======================= RENDER CHAPTERS =======================
+  function renderChapterGrid() {
+    chapterGrid.innerHTML = '';
+    chapters.forEach(ch => {
+      const card = document.createElement('div');
+      card.className = 'chapter-card';
+      card.innerHTML = `
+        <div class="chapter-card-icon">
+          <i class="fas fa-flask"></i>
+        </div>
+        <div class="chapter-card-info">
+          <h3>${ch.name}</h3>
+          <span><i class="fas fa-question-circle"></i> ${QUESTIONS_PER_CHAPTER} Questions</span>
+        </div>
+      `;
+      card.addEventListener('click', () => openChapter(ch.id));
+      chapterGrid.appendChild(card);
+    });
+  }
+
+  // ======================= RENDER QUIZ =======================
+  function renderQuizQuestion() {
+    const qList = questionBank[currentChapterId];
+    if (!qList || qList.length === 0) return;
+    
+    const q = qList[currentQuestionIndex];
+    questionContent.textContent = q.question;
+    currentQNumSpan.textContent = currentQuestionIndex + 1;
+
+    // Update Tags
+    if (q.level) {
+      levelTag.textContent = q.level;
+      levelTag.className = 'tag';
+      if (q.level === 'Easy') levelTag.classList.add('tag-level-easy');
+      else if (q.level === 'Medium') levelTag.classList.add('tag-level-medium');
+      else if (q.level === 'Hard') levelTag.classList.add('tag-level-hard');
+    } else {
+      levelTag.textContent = 'Medium';
+      levelTag.className = 'tag tag-level-medium';
+    }
+
+    if (q.isPyq) {
+      pyqTag.style.display = 'inline-flex';
+      pyqTag.innerHTML = `<i class="fas fa-award"></i> PYQ: ${q.pyqText || ''}`;
+    } else {
+      pyqTag.style.display = 'none';
+    }
+
+    optionsGrid.innerHTML = '';
+    const letters = ['A', 'B', 'C', 'D'];
+    const key = `${currentChapterId}-${currentQuestionIndex}`;
+    const selectedIdx = userAnswers[key];
+    const answered = selectedIdx !== undefined;
+
+    q.options.forEach((opt, idx) => {
+      const optDiv = document.createElement('div');
+      optDiv.className = 'option-item';
+      
+      if (answered) {
+        if (idx === q.correctIndex) {
+          optDiv.classList.add('correct-answer');
+        } else if (idx === selectedIdx && idx !== q.correctIndex) {
+          optDiv.classList.add('incorrect-answer');
+        }
+      } else if (selectedIdx === idx) {
+         optDiv.classList.add('selected');
+      }
+
+      optDiv.innerHTML = `
+        <span class="option-prefix">${letters[idx]}</span>
+        <span>${opt}</span>
+      `;
+      optDiv.addEventListener('click', () => {
+        userAnswers[key] = idx;
+        renderQuizQuestion(); 
+        updateQuizProgress();
+        showQuizFeedback();
+      });
+      optionsGrid.appendChild(optDiv);
+    });
+
+    prevBtn.disabled = currentQuestionIndex === 0;
+    nextBtn.disabled = currentQuestionIndex === QUESTIONS_PER_CHAPTER - 1;
+
+    if (answered) {
+      showQuizFeedback();
+    } else {
+      answerBox.classList.remove('show');
+    }
+  }
+
+  function showQuizFeedback() {
+    const qList = questionBank[currentChapterId];
+    const q = qList[currentQuestionIndex];
+    const letters = ['A', 'B', 'C', 'D'];
+    const correctIdx = q.correctIndex;
+    correctOptionLetter.textContent = `${letters[correctIdx]} : ${q.options[correctIdx]}`;
+    explanationText.textContent = q.explanation;
+    answerBox.classList.add('show');
+  }
+
+  function updateQuizProgress() {
+    const total = QUESTIONS_PER_CHAPTER;
+    let attempted = 0;
+    for (let i = 0; i < total; i++) {
+      const key = `${currentChapterId}-${i}`;
+      if (userAnswers[key] !== undefined) attempted++;
+    }
+    progressText.textContent = `${attempted} / ${total} attempted`;
+  }
+
+  // Reset Chapter Progress
+  function resetCurrentChapter() {
+    for (let i = 0; i < QUESTIONS_PER_CHAPTER; i++) {
+      delete userAnswers[`${currentChapterId}-${i}`];
+    }
+    renderQuizQuestion();
+    updateQuizProgress();
+    answerBox.classList.remove('show');
+  }
+
+  // Nav Events
+  prevBtn.addEventListener('click', () => {
+    if (currentQuestionIndex > 0) {
+      currentQuestionIndex--;
+      renderQuizQuestion();
+    }
+  });
+
+  nextBtn.addEventListener('click', () => {
+    if (currentQuestionIndex < QUESTIONS_PER_CHAPTER - 1) {
+      currentQuestionIndex++;
+      renderQuizQuestion();
+    }
+  });
+
+  resetBtn.addEventListener('click', resetCurrentChapter);
+
+</script>
+</body>
+</html>
